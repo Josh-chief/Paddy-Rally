@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paddle Rally</title>
+  <meta name="description" content="A fast table-tennis game for the browser. Play the computer or a friend with a PS5 controller, keyboard, mouse or touch.">
+  <meta name="theme-color" content="#070b14">
+
+  <!-- Link previews when you share the page (WhatsApp, X, Slack, etc.) -->
+  <meta property="og:title" content="Paddle Rally">
+  <meta property="og:description" content="Fast table tennis in your browser. Grab a PS5 controller and play me.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233ee6ff'/%3E%3Cstop offset='1' stop-color='%23ff5c8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+
+  <header class="bar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>Paddle Rally</h1>
+      <span class="tagline">Table tennis for the browser</span>
+    </div>
+    <div class="bar-actions">
+      <button class="icon-btn" id="btn-sound" aria-label="Sound" aria-pressed="true" title="Sound (M)">
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-full" aria-label="Full screen" title="Full screen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- The game -->
+    <div class="stage" id="screen">
+      <canvas id="screen-canvas" aria-label="Game court: click or tap to serve, move to steer your paddle"></canvas>
+
+      <div class="hud" aria-live="polite">
+        <div class="side side-l"><span class="who" id="name-l">You</span><span class="score" id="score-l">0</span></div>
+        <div class="hud-mid">
+          <span>First to <b id="hud-target">11</b></span>
+          <span>Rally <b id="hud-rally">0</b></span>
+        </div>
+        <div class="side side-r"><span class="score" id="score-r">0</span><span class="who" id="name-r">CPU</span></div>
+      </div>
+
+      <div class="toast" id="toast" aria-hidden="true"></div>
+
+      <div class="overlay" id="overlay" hidden>
+        <div class="card">
+          <p class="eyebrow" id="ov-eyebrow"></p>
+          <h2 id="ov-title"></h2>
+          <p class="card-text" id="ov-text"></p>
+          <button class="btn btn-primary" id="ov-btn">Serve</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings and status -->
+    <aside class="panel" aria-label="Game settings">
+      <div class="group">
+        <h3>Mode</h3>
+        <div class="seg" id="seg-players" role="radiogroup" aria-label="Players">
+          <button role="radio" data-value="1">1 Player</button>
+          <button role="radio" data-value="2">2 Players</button>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Difficulty</h3>
+        <div class="seg" id="seg-level" role="radiogroup" aria-label="Difficulty">
+          <button role="radio" data-value="0">Easy</button>
+          <button role="radio" data-value="1">Normal</button>
+          <button role="radio" data-value="2">Hard</button>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Play to</h3>
+        <div class="seg" id="seg-points" role="radiogroup" aria-label="Points to win">
+          <button role="radio" data-value="5">5</button>
+          <button role="radio" data-value="11">11</button>
+          <button role="radio" data-value="21">21</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-play">Serve</button>
+        <button class="btn btn-ghost" id="btn-reset">New game</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>Best rally</span><b id="stat-best">0</b></div>
+        <div class="stat"><span>Top speed</span><b><em id="stat-speed">–</em> <small>km/h</small></b></div>
+      </div>
+
+      <div class="group">
+        <h3>Controllers</h3>
+        <div class="pads">
+          <p class="pad" id="pad-1"><span>Player 1</span><b>press any button</b></p>
+          <p class="pad" id="pad-2"><span>Player 2</span><b>computer</b></p>
+        </div>
+        <p class="pad-hint" id="pad-hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="how" aria-label="How to play">
+    <article>
+      <h2>PS5 controller</h2>
+      <p>Plug in by USB-C or pair over Bluetooth (hold PS + Create until the light flashes), then press any button.</p>
+      <ul>
+        <li><kbd>Left stick</kbd> or <kbd>D-pad</kbd> move</li>
+        <li><kbd>Cross</kbd> serve or resume</li>
+        <li><kbd>Options</kbd> pause</li>
+        <li><kbd>Triangle</kbd> 1P / 2P &nbsp; <kbd>Square</kbd> difficulty</li>
+        <li><kbd>Create</kbd> new game</li>
+      </ul>
+    </article>
+    <article>
+      <h2>Keyboard</h2>
+      <ul>
+        <li><kbd>W</kbd> <kbd>S</kbd> left paddle</li>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> right paddle in 2P (or yours in 1P)</li>
+        <li><kbd>Space</kbd> serve or pause</li>
+        <li><kbd>F</kbd> full screen &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>N</kbd> new game</li>
+      </ul>
+    </article>
+    <article>
+      <h2>Mouse and touch</h2>
+      <p>Click or tap the court to serve, then move the mouse or slide a finger to steer. In 2P on a phone, each player drags on their own half.</p>
+    </article>
+    <article>
+      <h2>Tips</h2>
+      <p>Hit the ball with the edge of your paddle for a steeper angle. The ball gets faster with every hit, so long rallies get intense.</p>
+    </article>
+  </section>
+
+  <footer class="foot">
+    An original table-tennis game in plain HTML, CSS and JavaScript.
+    Prefer the 1970s TV look? <a href="classic/index.html">Play the classic version</a>.
+  </footer>
+
+</body>
+</html>

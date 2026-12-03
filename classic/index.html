@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paddle Rally</title>
+  <meta name="description" content="A 1970s-style table-tennis game. Play with a PS5 controller, keyboard, mouse or touch, alone or against a friend.">
+  <meta name="theme-color" content="#a85a2a">
+
+  <!-- Link previews when you share the page (WhatsApp, X, Slack, etc.) -->
+  <meta property="og:title" content="Paddle Rally">
+  <meta property="og:description" content="1970s-style table tennis. Grab a PS5 controller and play me.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234f5f4c'/%3E%3Crect x='5' y='9' width='3' height='10' fill='%23f3f7ee'/%3E%3Crect x='24' y='14' width='3' height='10' fill='%23f3f7ee'/%3E%3Crect x='15' y='13' width='3' height='3' fill='%23f3f7ee'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+
+  <header class="top">
+    <h1>Paddle Rally</h1>
+    <p>1970s-style table tennis. Play the computer or a friend with PS5 controllers, keyboard, mouse or touch.</p>
+  </header>
+
+  <main class="room">
+    <!-- The TV cabinet -->
+    <div class="tv">
+      <div class="face">
+        <div class="bezel">
+          <div class="screen" id="screen">
+            <canvas id="screen-canvas" aria-label="Game screen: click or tap to serve, move to steer your paddle"></canvas>
+            <div class="message" id="message" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- The red knobs are the game's settings -->
+        <div class="panel">
+          <span class="led" aria-hidden="true"></span>
+          <div class="knobs">
+            <button class="knob" id="btn-play"><i></i><span>Play</span><b id="val-play">Serve</b></button>
+            <button class="knob" id="btn-players"><i></i><span>Players</span><b id="val-players">1P</b></button>
+            <button class="knob" id="btn-level"><i></i><span>Level</span><b id="val-level">Normal</b></button>
+            <button class="knob" id="btn-points"><i></i><span>Play to</span><b id="val-points">11</b></button>
+            <button class="knob" id="btn-sound"><i></i><span>Sound</span><b id="val-sound">On</b></button>
+            <button class="knob" id="btn-full"><i></i><span>Screen</span><b>Full</b></button>
+            <button class="knob" id="btn-reset"><i></i><span>Reset</span><b>New</b></button>
+          </div>
+          <span class="plate" aria-hidden="true">PADDLE RALLY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controller status -->
+    <div class="pads">
+      <p class="pad" id="pad-1"><span>Player 1</span><b>press any button</b></p>
+      <p class="pad" id="pad-2"><span>Player 2</span><b>computer</b></p>
+      <p class="pad-hint" id="pad-hint"></p>
+    </div>
+  </main>
+
+  <section class="how">
+    <div>
+      <h2>PS5 controller</h2>
+      <p>Plug in by USB-C, or pair over Bluetooth (hold PS + Create until the light flashes). Then press any button.</p>
+      <ul>
+        <li><kbd>Left stick</kbd> or <kbd>D-pad</kbd> move</li>
+        <li><kbd>Cross</kbd> serve or resume</li>
+        <li><kbd>Options</kbd> pause</li>
+        <li><kbd>Triangle</kbd> 1P / 2P</li>
+        <li><kbd>Square</kbd> change level</li>
+        <li><kbd>Create</kbd> new game</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Keyboard</h2>
+      <ul>
+        <li><kbd>W</kbd> <kbd>S</kbd> left paddle</li>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> right paddle in 2P (or yours in 1P)</li>
+        <li><kbd>Space</kbd> serve or pause</li>
+        <li><kbd>F</kbd> full screen &nbsp; <kbd>N</kbd> new game</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Mouse and touch</h2>
+      <p>Click or tap the screen to serve, then move the mouse or slide a finger to steer. In 2P on a phone, each player drags on their own half.</p>
+    </div>
+    <div>
+      <h2>Two players</h2>
+      <p>Connect two controllers and press Triangle, or mix: one on a controller and one on the keyboard. The ball speeds up with every hit, and every hit rumbles.</p>
+    </div>
+  </section>
+
+  <footer class="foot">An original homage to 1970s arcade table tennis, written in plain HTML, CSS and JavaScript.</footer>
+
+</body>
+</html>

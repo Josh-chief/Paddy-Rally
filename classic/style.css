@@ -1,0 +1,171 @@
+/* Paddle Rally — styles
+   Look: a wood-cased 1970s video monitor. Walnut wood, putty bezel,
+   grey-green glass, phosphor white, signal-red knobs. */
+
+:root {
+  --bg: #efe3cf;
+  --ink: #2a1c12;
+  --mute: #6d5644;
+  --wood: #a85a2a;
+  --wood-dark: #7a3c17;
+  --putty: #d8d2c3;
+  --glass: #4f5f4c;
+  --phosphor: #f3f7ee;
+  --red: #d2401f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17110c; --ink: #f1e6d6; --mute: #b9a690; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 "Work Sans", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* ---------- Header ---------- */
+.top {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 30px) max(4vw, 14px) 12px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px;
+}
+h1 { font: 400 clamp(24px, 5vw, 44px)/1.05 Silkscreen, monospace; margin: 0; }
+.top p { margin: 0; color: var(--mute); font-size: 15px; max-width: 60ch; }
+
+/* ---------- The TV ---------- */
+.room { max-width: 1240px; margin: 0 auto; padding: 0 max(3vw, 10px) 14px; }
+
+.tv {
+  background: linear-gradient(160deg, #c0703a, var(--wood) 40%, var(--wood-dark));
+  border-radius: 18px;
+  padding: clamp(10px, 2vw, 22px);
+  box-shadow: 0 24px 40px -18px rgba(40, 15, 0, .55), inset 0 2px 0 rgba(255, 220, 180, .35);
+}
+.face {
+  background: linear-gradient(180deg, #e6e1d4, var(--putty));
+  border-radius: 10px;
+  padding: clamp(10px, 2.4vw, 26px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(10px, 2vw, 24px);
+  align-items: center;
+}
+.bezel {
+  justify-self: center;
+  width: min(100%, calc(64vh * 4 / 3 + 32px));
+  background: #151612;
+  border-radius: clamp(22px, 5vw, 56px) / clamp(18px, 4vw, 44px);
+  padding: clamp(8px, 1.6vw, 16px);
+  box-shadow: inset 0 3px 6px rgba(255, 255, 255, .12), 0 2px 0 rgba(255, 255, 255, .6);
+}
+.screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: clamp(16px, 4vw, 46px) / clamp(14px, 3.4vw, 38px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 45% 40%, #75876f, var(--glass) 60%, #2f3a2d);
+  touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  cursor: pointer;
+}
+/* scanlines, glass glare and the dark tube edge */
+.screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .15), transparent 45%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .55);
+}
+.screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; cursor: none; }
+.screen:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; cursor: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.message {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  text-align: center; padding: 16px; pointer-events: none;
+}
+.message span {
+  font: 400 clamp(14px, 2.6vw, 24px)/1.5 Silkscreen, monospace;
+  color: var(--phosphor);
+  text-shadow: 0 0 8px rgba(240, 255, 230, .7);
+  background: rgba(28, 38, 28, .6);
+  padding: 10px 18px; border-radius: 6px;
+  white-space: pre-line;
+}
+.message:empty { display: none; }
+
+/* ---------- Knobs ---------- */
+.panel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.knobs { display: grid; grid-template-columns: repeat(2, auto); gap: 12px 10px; }
+.knob {
+  appearance: none; border: 0; background: none; padding: 2px; cursor: pointer;
+  display: grid; justify-items: center; gap: 3px; min-width: 60px;
+  font: 600 11px/1.2 "Work Sans", sans-serif; color: #5a4f42;
+}
+.knob i {
+  display: block; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f07a55, var(--red) 55%, #8e2410);
+  box-shadow: 0 3px 0 #6c1c0b, 0 5px 8px rgba(0, 0, 0, .35);
+  transition: transform .08s;
+}
+.knob:active i { transform: translateY(2px); box-shadow: 0 1px 0 #6c1c0b; }
+.knob b { font: 400 11px/1 Silkscreen, monospace; color: #2a241d; }
+.knob:focus-visible { outline: 3px solid #1d2bd8; outline-offset: 3px; border-radius: 8px; }
+.knob[hidden] { display: none; }
+.led { width: 9px; height: 9px; border-radius: 50%; background: #ff4b3a; box-shadow: 0 0 8px #ff4b3a; }
+.plate { font: 400 10px/1 Silkscreen, monospace; color: #6b6152; letter-spacing: .3em; }
+
+/* ---------- Controller status ---------- */
+.pads {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px;
+  margin: 14px 4px 0; font-size: 14px; color: var(--mute);
+}
+.pad { margin: 0; display: flex; gap: 8px; align-items: baseline; }
+.pad::before {
+  content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: #9a8b7a; transform: translateY(-1px);
+}
+.pad[data-on="1"]::before { background: #3fbf5a; box-shadow: 0 0 6px #3fbf5a; }
+.pad span { color: var(--ink); font-weight: 600; }
+.pad-hint { margin: 0; flex-basis: 100%; }
+.pad-hint:empty { display: none; }
+
+/* ---------- How to play ---------- */
+.how {
+  max-width: 1240px; margin: 0 auto;
+  padding: 18px max(4vw, 14px) 20px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 18px 32px; color: var(--mute); font-size: 15px;
+}
+.how h2 { font: 400 13px/1.3 Silkscreen, monospace; color: var(--ink); margin: 0 0 4px; }
+.how p { margin: 0 0 6px; }
+.how ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+kbd {
+  font: 600 12px/1 "Work Sans", sans-serif; color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-bottom-width: 2px; border-radius: 4px; padding: 2px 6px; white-space: nowrap;
+}
+.foot { max-width: 1240px; margin: 0 auto; padding: 6px max(4vw, 14px) 32px; font-size: 13px; color: var(--mute); }
+
+/* ---------- Small and sideways screens ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .knobs { grid-template-columns: repeat(3, auto); gap: 6px; }
+  .knob i { width: 36px; height: 36px; }
+  .led, .plate { display: none; }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .face { grid-template-columns: minmax(0, 1fr); }
+  .bezel { width: min(100%, calc(60vh * 3 / 4 + 32px)); }
+  .screen { aspect-ratio: 3 / 4; }
+  .knobs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; }
+  .led, .plate { display: none; }
+}
